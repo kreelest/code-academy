@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Code Academy — Premium Coding Education</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- EmailJS библиотека для отправки писем -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <style>
+    :root {
+      --primary: #1b4281;
+      --secondary: #6430dd;
+      --accent: #1e6470;
+      --dark: #070b14;
+      --darker: #000000;
+    }
+    
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--darker);
+      color: #f8fafc;
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, var(--darker) 0%, #131a25 100%);
+    }
+    
+    .card-gradient {
+      background: linear-gradient(145deg, rgba(17, 24, 34, 0.7) 0%, rgba(8, 13, 23, 0.9) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    .hero-gradient {
+      background: radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+    }
+    
+    .glow-effect {
+      box-shadow: 0 0 40px rgba(59, 102, 171, 0.2);
+    }
+    
+    .hover-glow:hover {
+      box-shadow: 0 10px 30px rgba(30, 77, 152, 0.3);
+    }
+    
+    .nav-glass {
+      backdrop-filter: blur(20px);
+      background: rgba(2, 6, 23, 0.85);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    .section-divider {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    .pulse-dot {
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    
+    .course-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+    
+    .teacher-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      transition: transform 0.3s ease;
+    }
+    
+    .teacher-img-container {
+      transition: all 0.3s ease;
+    }
+    
+    .teacher-img-container:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 25px rgba(59, 130, 246, 0.3);
+    }
+  </style>
+<style>
+/* Digital Campus — presentation layer; existing course and form hooks retained */
+:root{--ink:#080d1b;--panel:#111a30;--muted:#a9b5cb;--line:rgba(151,173,221,.16);--violet:#8b5cf6;--blue:#60a5fa}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{background:#080d1b!important;color:#f1f5ff;overflow-x:hidden}
+body.gradient-bg{background:radial-gradient(ellipse at 82% 0%,#1a1940 0%,transparent 33%),#080d1b!important}
+header.nav-glass{background:rgba(8,13,27,.88);border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}
+header nav a{font-size:.875rem;letter-spacing:.01em}
+header a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #93c5fd;outline-offset:3px}
+section{scroll-margin-top:88px}
+section.relative.pt-32{padding-top:clamp(8rem,13vw,12rem);padding-bottom:clamp(4rem,8vw,7rem);isolation:isolate}
+section.relative.pt-32 h1{font-size:clamp(3.2rem,6.1vw,6.1rem);letter-spacing:-.065em;line-height:1.02;font-weight:900}
+section.relative.pt-32 h1 span{background-image:linear-gradient(100deg,#67b7ff,#a78bfa 75%)!important}
+section.relative.pt-32 p{max-width:37rem;line-height:1.65}
+section.relative.pt-32 .hero-gradient{background:radial-gradient(ellipse at 72% 45%,rgba(99,76,220,.19),transparent 49%),radial-gradient(ellipse at 10% 70%,rgba(37,99,235,.10),transparent 45%)}
+section.relative.pt-32 .grid.grid-cols-2{gap:.8rem}
+section.relative.pt-32 .grid.grid-cols-2>div{background:rgba(19,29,52,.65);border:1px solid var(--line);border-radius:1rem}
+section.relative.pt-32 .grid.grid-cols-2>div>div:first-child{margin-bottom:.55rem}
+.card-gradient{background:linear-gradient(150deg,rgba(24,36,62,.94),rgba(12,19,36,.97));border:1px solid var(--line);box-shadow:0 12px 35px rgba(0,0,0,.13)}
+#courses article{display:flex;flex-direction:column;position:relative;overflow:hidden;border-radius:1.4rem;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+#courses article:hover{transform:translateY(-5px);border-color:rgba(139,92,246,.55);box-shadow:0 16px 38px rgba(37,45,103,.25)}
+#courses article>p{line-height:1.6}
+#courses article>ul{flex:1}
+#courses article>div:last-child{gap:.65rem;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:1.1rem}
+#courses article .course-icon{border:1px solid rgba(148,163,184,.15)}
+#courses article h3,#tutoring h3,#teachers h3{letter-spacing:-.025em}
+#courses h2,#tutoring h2,#benefits h2,#teachers h2,#certificates h2,#reviews h2,#trial h2,#contacts h2{letter-spacing:-.045em}
+.section-divider{border-bottom-color:var(--line)}
+#courses,#benefits,#certificates,#trial{background:rgba(15,23,42,.22)}
+#tutoring,#teachers,#reviews,#contacts{background:rgba(8,13,27,.35)}
+#certificates img{display:block}
+#certificates .cursor-pointer{border:1px solid var(--line)}
+#trial input,#trial select,#trial textarea{background:#101a2d;border-color:#34415d}
+#trial label{color:#dbe5f7}
+#trial input::placeholder,#trial textarea::placeholder{color:#8997b0}
+footer{background:#070b15}
+.chat-window{max-width:calc(100vw - 32px);max-height:calc(100dvh - 110px)}
+.chat-window:not(.open){visibility:hidden;pointer-events:none}
+.chat-window.open{visibility:visible}
+.chat-messages{min-height:0}
+.chat-input{min-width:0}
+@media(max-width:640px){
+ section.relative.pt-32 h1{font-size:clamp(2.7rem,11vw,4rem)}
+ section.relative.pt-32 .grid.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+ section.relative.pt-32 .grid.grid-cols-2>div{padding:.75rem}
+ .chatbot-container{right:12px;bottom:12px}
+ .chat-window{right:12px;bottom:82px;width:calc(100vw - 24px);max-width:calc(100vw - 24px);height:min(500px,calc(100dvh - 100px))}
+ #trial .card-gradient{padding:1.25rem}
+ #certModal>div{max-height:85dvh}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="gradient-bg" id="top">
+  <!-- Header -->
+  <header class="fixed top-0 left-0 right-0 z-50 nav-glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="#top" class="flex items-center gap-3" aria-label="Code Academy home">
+          <div class="relative">
+            <div class="absolute -inset-2 bg-blue-500/10 blur-xl rounded-2xl group-hover:bg-blue-500/20 transition-all"></div>
+            <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg overflow-hidden">
+              <img src="logo.jpg" alt="Code Academy" class="w-full h-full object-cover">
+            </div>
+          </div>
+          <div>
+            <div class="font-bold text-lg tracking-tight">Code Academy</div>
+            <div class="text-xs text-slate-400">Online learning</div>
+          </div>
+        </a>
+        
+        <nav class="hidden lg:flex items-center gap-8">
+          <a href="#courses" class="text-slate-300 hover:text-white font-medium transition-colors">Courses</a>
+          <a href="#tutoring" class="text-slate-300 hover:text-white font-medium transition-colors">Tutoring</a>
+          <a href="#benefits" class="text-slate-300 hover:text-white font-medium transition-colors">Benefits</a>
+          <a href="#teachers" class="text-slate-300 hover:text-white font-medium transition-colors">Teachers</a>
+          <a href="#reviews" class="text-slate-300 hover:text-white font-medium transition-colors">Reviews</a>
+          <a href="#contacts" class="text-slate-300 hover:text-white font-medium transition-colors">Contact</a>
+        </nav>
+        
+        <div class="flex items-center gap-4">
+          <a href="#trial" class="hidden sm:inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold hover-glow transition-all">
+            <i class="fas fa-gift"></i>
+            Free lesson
+          </a>
+          <button id="menuBtn" aria-label="Toggle navigation" aria-controls="mobileMenu" aria-expanded="false" class="lg:hidden p-3 rounded-xl bg-slate-800/50 hover:bg-slate-700/50 transition-colors">
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="lg:hidden hidden border-t border-slate-800">
+      <div class="px-4 py-6 space-y-4 bg-slate-900/95 backdrop-blur-lg">
+        <a href="#courses" class="block py-3 px-4 rounded-lg hover:bg-slate-800 transition-colors">Courses</a>
+        <a href="#tutoring" class="block py-3 px-4 rounded-lg hover:bg-slate-800 transition-colors">Tutoring</a>
+        <a href="#benefits" class="block py-3 px-4 rounded-lg hover:bg-slate-800 transition-colors">Benefits</a>
+        <a href="#teachers" class="block py-3 px-4 rounded-lg hover:bg-slate-800 transition-colors">Teachers</a>
+        <a href="#reviews" class="block py-3 px-4 rounded-lg hover:bg-slate-800 transition-colors">Reviews</a>
+        <a href="#contacts" class="block py-3 px-4 rounded-lg hover:bg-slate-800 transition-colors">Contact</a>
+        <a href="#trial" class="block py-3 px-4 rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold text-center">
+          Free lesson
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative pt-32 pb-20 overflow-hidden">
+    <div class="absolute inset-0 hero-gradient"></div>
+    <div class="absolute top-20 right-10 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-10 left-10 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/50 border border-slate-700/50 mb-6">
+            <span class="w-2 h-2 rounded-full bg-green-500 pulse-dot"></span>
+            <span class="text-sm font-medium">Coding academy · Ages 9–18</span>
+          </div>
+          
+          <h1 class="text-5xl md:text-5xl font-black leading-tight">
+            Learn to <span class="bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">code.</span><br>Build your future.
+          </h1>
+          
+          <p class="mt-6 text-xl text-slate-300 leading-relaxed">
+            An online coding academy for kids and teens. From first lines of code to real projects, explore programming through hands-on learning.
+          </p>
+          
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="#courses" class="px-8 py-4 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold hover-glow transition-all">
+              Explore courses
+            </a>
+            <a href="#trial" class="px-8 py-4 rounded-xl bg-slate-800/70 border border-slate-700 text-white font-bold hover:bg-slate-800 transition-all">
+              Free trial lesson
+            </a>
+          </div>
+          
+          <div class="mt-10 grid grid-cols-2 md:grid-cols-3 gap-6">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center">
+                <i class="fas fa-users text-blue-400"></i>
+              </div>
+              <div>
+                <div class="font-bold text-lg">6–8 students</div>
+                <div class="text-sm text-slate-400">Per group</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center">
+                <i class="fas fa-laptop-code text-purple-400"></i>
+              </div>
+              <div>
+                <div class="font-bold text-lg">Practice</div>
+                <div class="text-sm text-slate-400">From the first lesson</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-cyan-500/20 flex items-center justify-center">
+                <i class="fas fa-chart-line text-cyan-400"></i>
+              </div>
+              <div>
+                <div class="font-bold text-lg">Projects</div>
+                <div class="text-sm text-slate-400">For your portfolio</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="relative">
+          <div class="absolute -inset-4 bg-gradient-to-r from-blue-500/20 to-purple-500/20 blur-3xl rounded-3xl"></div>
+          <div class="relative bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl border border-slate-700/50 p-8 shadow-2xl">
+            <div class="grid grid-cols-2 gap-4">
+              <div class="p-5 rounded-2xl bg-gradient-to-br from-blue-900/30 to-blue-800/10 border border-blue-800/20">
+                <div class="course-icon bg-blue-900/50 text-blue-400">
+                  <i class="fas fa-gamepad"></i>
+                </div>
+                <div class="font-bold">Python for Games</div>
+                <div class="text-sm text-slate-400 mt-1">Pygame, Pgzero</div>
+              </div>
+              <div class="p-5 rounded-2xl bg-gradient-to-br from-purple-900/30 to-purple-800/10 border border-purple-800/20">
+                <div class="course-icon bg-purple-900/50 text-purple-400">
+                  <i class="fas fa-chart-bar"></i>
+                </div>
+                <div class="font-bold">Python for Data Analysis</div>
+                <div class="text-sm text-slate-400 mt-1">Pandas, Matplotlib, NumPy</div>
+              </div>
+              <div class="p-5 rounded-2xl bg-gradient-to-br from-cyan-900/30 to-cyan-800/10 border border-cyan-800/20">
+                <div class="course-icon bg-cyan-900/50 text-cyan-400">
+                  <i class="fas fa-code"></i>
+                </div>
+                <div class="font-bold">Frontend</div>
+                <div class="text-sm text-slate-400 mt-1">HTML, CSS, JS</div>
+              </div>
+              <div class="p-5 rounded-2xl bg-gradient-to-br from-emerald-900/30 to-emerald-800/10 border border-emerald-800/20">
+                <div class="course-icon bg-emerald-900/50 text-emerald-400">
+                  <i class="fas fa-cube"></i>
+                </div>
+                <div class="font-bold">Minecraft Python</div>
+                <div class="text-sm text-slate-400 mt-1">API, mods</div>
+              </div>
+              <div class="col-span-2 p-5 rounded-2xl bg-gradient-to-br from-rose-900/30 to-rose-800/10 border border-rose-800/20">
+                <div class="course-icon bg-rose-900/50 text-rose-400">
+                  <i class="fas fa-robot"></i>
+                </div>
+                <div class="font-bold">AI / AI Bot Development</div>
+                <div class="text-sm text-slate-400 mt-1">OpenAI API, NLP</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses -->
+  <section id="courses" class="py-20 section-divider">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-black mb-6">Coding courses</h2>
+        <p class="text-xl text-slate-400 max-w-3xl mx-auto">
+          Explore programming paths for different ages and interests, from game development to artificial intelligence.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Python for Games -->
+        <article class="card-gradient rounded-3xl p-6 hover-glow transition-all duration-300">
+          <div class="flex justify-between items-start mb-4">
+            <div class="course-icon bg-gradient-to-br from-blue-900/50 to-blue-800/30 text-blue-400">
+              <i class="fas fa-gamepad"></i>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-blue-900/30 text-blue-400 text-xs font-semibold">Popular</span>
+          </div>
+          <h3 class="text-2xl font-bold mb-3">Python for Games</h3>
+          <p class="text-slate-400 mb-6">Build 2D games with Pygame and Pygame Zero: physics, animation and leaderboards.</p>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center gap-3 text-slate-300">
+              <i class="fas fa-check text-green-500"></i>
+              <span>18 lessons · 4.5 months</span>
+            </li>
+            <li class="flex items-center gap-3 text-slate-300">
+              <i class="fas fa-check text-green-500"></i>
+              <span>Ages: 10-16 years</span>
+            </li>
+            <li class="flex items-center gap-3 text-slate-300">
+              <i class="fas fa-check text-green-500"></i>
+              <span>Project: a Telegram game</span>
+            </li>
+          </ul>
+          <div class="flex items-center justify-between mt-auto">
+            <div>
+              <div class="text-2xl font-bold">99$/month</div>
+              <div class="text-sm text-slate-500">or 439.99$ per course</div>
+            </div>
+            <a href="#trial" class="px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-blue-700 text-white font-semibold hover-glow">
+              Enroll
+            </a>
+          </div>
+        </article>
+
+        <!-- Python for Data Analysis -->
+        <article class="card-gradient rounded-3xl p-6 hover-glow transition-all duration-300">
+          <div class="flex justify-between items-start mb-4">
+            <div class="course-icon bg-gradient-to-br from-purple-900/50 to-purple-800/30 text-purple-400">
+              <i class="fas fa-chart-bar"></i>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-purple-900/30 text-purple-400 text-xs font-semibold">Data Science</span>
+          </div>
+          <h3 class="text-2xl font-bold mb-3">Python for Data Analysis</h3>
+          <p class="text-slate-400 mb-6">Work with data: visualization, analysis and trend prediction.</p>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center gap-3 text-slate-300">
+              <i class="fas fa-check text-green-500"></i>
+              <span>18 lessons · 4.5 months</span>
+            </li>
+            <li class="flex items-center gap-3 text-slate-300">
+              <i class="fas fa-check text-green-500"></i>
+              <span>Ages: 14-18 years</span>
+            </li>
+            <li class="flex items-center gap-3 text-slate-300">
+              <i class="fas fa-check text-green-500"></i>
+              <span>Libraries: Pandas, NumPy, Matplotlib, Seaborn</span>
+            </li>
+          </ul>
+          <div class="flex items-center justify-between mt-auto">
+            <div>
+              <div class="text-2xl font-bold">99$/month</div>
+              <div class="text-sm text-slate-500">or 439.99$ per course</div>
+            </div>
+            <a href="#trial" class="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-purple-700 text-white font-semibold hover-glow">
+              Enroll
+            </a>
+          </div>
+        </article>
+
+        <!-- Фронтенд -->
+        <article class="card-gradient rounded-3xl p-6 hover-glow transition-all duration-300">
+          <div class="flex justify-between items-start mb-4">
+            <div class="course-icon bg-gradient-to-br from-cyan-900/50 to-cyan-800/30 text-cyan-400">
+              <i class="fas fa-code"></i>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-cyan-900/30 text-cyan-400 text-xs font-semibold">Web</span>
+          </div>
+          <h3 class="text-2xl font-bold mb-3">Frontend Development</h3>
+          <p class="text-slate-400 mb-6">Build modern web interfaces with responsive layouts and interactivity.</p>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center gap-3 text-slate-300">
+              <i class="fas fa-check text-green-500"></i>
+              <span>20 lessons · 5 months</span>
+            </li>
+            <li class="flex items-center gap-3 text-slate-300">
+              <i class="fas fa-check text-green-500"></i>
+              <span>Ages: 12-18 years</span>
+            </li>
+            <li class="flex items-center gap-3 text-slate-300">
+              <i class="fas fa-check text-green-500"></i>
+              <span>HTML5, CSS, JavaScript, React</span>
+            </li>
+          </ul>
+          <div class="flex items-center justify-between mt-auto">
+            <div>
+              <div class="text-2xl font-bold">89$/month</div>
+              <div class="text-sm text-slate-500">or 439.99$ per course</div>
+            </div>
+            <a href="#trial" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-600 to-cyan-700 text-white font-semibold hover-glow">
+              Enroll
+            </a>
+          </div>
+        </article>
+
+        <!-- Minecraft Python -->
+        <article class="card-gradient rounded-3xl p-6 hover-glow transition-all duration-300">
+          <div class="flex justify-between items-start mb-4">
+            <div class="course-icon bg-gradient-to-br from-emerald-900/50 to-emerald-800/30 text-emerald-400">
+              <i class="fas fa-cube"></i>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-900/30 text-emerald-400 text-xs font-semibold">Game development</span>
+          </div>
+          <h3 class="text-2xl font-bold mb-3">Minecraft Python</h3>
+          <p class="text-slate-400 mb-6">Code in Minecraft: automate tasks, create mods and build game mechanics.</p>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center gap-3 text-slate-300">
+              <i class="fas fa-check text-green-500"></i>
+              <span>12 lessons · 3 months</span>
+            </li>
+            <li class="flex items-center gap-3 text-slate-300">
+              <i class="fas fa-check text-green-500"></i>
+              <span>Ages: 9-14 years</span>
+            </li>
+            <li class="flex items-center gap-3 text-slate-300">
+              <i class="fas fa-check text-green-500"></i>
+              <span>Minecraft API, mini-game development</span>
+            </li>
+          </ul>
+          <div class="flex items-center justify-between mt-auto">
+            <div>
+              <div class="text-2xl font-bold">89$/month</div>
+              <div class="text-sm text-slate-500">or 259.99$ per course</div>
+            </div>
+            <a href="#trial" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-700 text-white font-semibold hover-glow">
+              Enroll
+            </a>
+          </div>
+        </article>
+
+        <!-- Roblox Studio -->
+        <article class="card-gradient rounded-3xl p-6 hover-glow transition-all duration-300">
+          <div class="flex justify-between items-start mb-4">
+            <div class="course-icon bg-gradient-to-br from-rose-900/50 to-rose-800/30 text-rose-400">
+              <i class="fas fa-gamepad"></i>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-rose-900/30 text-rose-400 text-xs font-semibold">Game creation</span>
+          </div>
+          <h3 class="text-2xl font-bold mb-3">Roblox Studio</h3>
+          <p class="text-slate-400 mb-6">Develop games on Roblox: Lua scripting, 3D modeling and monetization.</p>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center gap-3 text-slate-300">
+              <i class="fas fa-check text-green-500"></i>
+              <span>18 lessons · 4.5 months</span>
+            </li>
+            <li class="flex items-center gap-3 text-slate-300">
+              <i class="fas fa-check text-green-500"></i>
+              <span>Ages: 10-15 years</span>
+            </li>
+            <li class="flex items-center gap-3 text-slate-300">
+              <i class="fas fa-check text-green-500"></i>
+              <span>Game creation and publishing</span>
+            </li>
+          </ul>
+          <div class="flex items-center justify-between mt-auto">
+            <div>
+              <div class="text-2xl font-bold">109$/month</div>
+              <div class="text-sm text-slate-500">or 479.99$ per course</div>
+            </div>
+            <a href="#trial" class="px-6 py-3 rounded-xl bg-gradient-to-r from-rose-600 to-rose-700 text-white font-semibold hover-glow">
+              Enroll
+            </a>
+          </div>
+        </article>
+
+        <!-- AI / AI Bot Development -->
+        <article class="card-gradient rounded-3xl p-6 hover-glow transition-all duration-300">
+          <div class="flex justify-between items-start mb-4">
+            <div class="course-icon bg-gradient-to-br from-violet-900/50 to-violet-800/30 text-violet-400">
+              <i class="fas fa-robot"></i>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-violet-900/30 text-violet-400 text-xs font-semibold">Artificial intelligence</span>
+          </div>
+          <h3 class="text-2xl font-bold mb-3">AI / AI Bot Development</h3>
+          <p class="text-slate-400 mb-6">Build chatbots, analyze text and work with neural networks and the OpenAI API.</p>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center gap-3 text-slate-300">
+              <i class="fas fa-check text-green-500"></i>
+              <span>18 lessons · 4.5 months</span>
+            </li>
+            <li class="flex items-center gap-3 text-slate-300">
+              <i class="fas fa-check text-green-500"></i>
+              <span>Ages: 14-18 years</span>
+            </li>
+            <li class="flex items-center gap-3 text-slate-300">
+              <i class="fas fa-check text-green-500"></i>
+              <span>OpenAI API, NLP, Telegram bots</span>
+            </li>
+          </ul>
+          <div class="flex items-center justify-between mt-auto">
+            <div>
+              <div class="text-2xl font-bold">129$/month</div>
+              <div class="text-sm text-slate-500">or 569.99$ per course</div>
+            </div>
+            <a href="#trial" class="px-6 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-violet-700 text-white font-semibold hover-glow">
+              Enroll
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tutoring -->
+  <section id="tutoring" class="py-20 section-divider">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-black mb-6">Private tutoring</h2>
+        <p class="text-xl text-slate-400 max-w-3xl mx-auto">
+          Exam preparation, academic support and advanced study with expert tutors.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Английский -->
+        <div class="card-gradient rounded-2xl p-6 text-center hover-glow transition-all duration-300">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-yellow-900/30 to-yellow-800/10 mx-auto mb-6 flex items-center justify-center">
+            <i class="fas fa-language text-2xl text-yellow-500"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">English</h3>
+          <p class="text-slate-400 mb-6 text-sm">Exam preparation, conversational and business English</p>
+          <div class="text-2xl font-bold text-yellow-500">9.99$/hour</div>
+        </div>
+
+        <!-- Physics -->
+        <div class="card-gradient rounded-2xl p-6 text-center hover-glow transition-all duration-300">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-red-900/30 to-red-800/10 mx-auto mb-6 flex items-center justify-center">
+            <i class="fas fa-atom text-2xl text-red-500"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Physics</h3>
+          <p class="text-slate-400 mb-6 text-sm">Grades 7–11, exam preparation and science competitions</p>
+          <div class="text-2xl font-bold text-red-500">9.99$/hour</div>
+        </div>
+
+        <!-- Mathematics -->
+        <div class="card-gradient rounded-2xl p-6 text-center hover-glow transition-all duration-300">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-900/30 to-blue-800/10 mx-auto mb-6 flex items-center justify-center">
+            <i class="fas fa-square-root-alt text-2xl text-blue-500"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Mathematics</h3>
+          <p class="text-slate-400 mb-6 text-sm">Algebra, geometry, exam preparation and higher mathematics</p>
+          <div class="text-2xl font-bold text-blue-500">9.99$/hour</div>
+        </div>
+
+        <!-- Computer Science -->
+        <div class="card-gradient rounded-2xl p-6 text-center hover-glow transition-all duration-300">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-900/30 to-green-800/10 mx-auto mb-6 flex items-center justify-center">
+            <i class="fas fa-laptop-code text-2xl text-green-500"></i>
+          </div>
+          <div>
+            <span class="px-3 py-1 rounded-full bg-green-900/30 text-green-400 text-xs font-semibold mb-3 inline-block">Related to our courses</span>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Computer Science</h3>
+          <p class="text-slate-400 mb-6 text-sm">School curriculum, exams and programming (Python, C++)</p>
+          <div class="text-2xl font-bold text-green-500">9.99$/hour</div>
+        </div>
+      </div>
+
+      <div class="mt-12 text-center">
+        <a href="#trial" class="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold text-lg hover-glow transition-all">
+          <i class="fas fa-calendar-check"></i>
+          Book a trial lesson
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section id="benefits" class="py-20 section-divider">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-black mb-6">Why choose us</h2>
+        <p class="text-xl text-slate-400 max-w-3xl mx-auto">
+          We bring technology and forward-thinking teaching together.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="card-gradient rounded-2xl p-8 text-center">
+          <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-900/30 to-blue-800/10 mx-auto mb-6 flex items-center justify-center">
+            <i class="fas fa-user-friends text-3xl text-blue-500"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-4">Small groups</h3>
+          <p class="text-slate-400">6–8 students per group for individual attention; private lessons are also available.</p>
+        </div>
+
+        <div class="card-gradient rounded-2xl p-8 text-center">
+          <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-purple-900/30 to-purple-800/10 mx-auto mb-6 flex items-center justify-center">
+            <i class="fas fa-briefcase text-3xl text-purple-500"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-4">Industry professionals</h3>
+          <p class="text-slate-400">Teachers with experience in the IT industry.</p>
+        </div>
+
+        <div class="card-gradient rounded-2xl p-8 text-center">
+          <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-cyan-900/30 to-cyan-800/10 mx-auto mb-6 flex items-center justify-center">
+            <i class="fas fa-project-diagram text-3xl text-cyan-500"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-4">Project-based learning</h3>
+          <p class="text-slate-400">Build real projects for your portfolio while learning.</p>
+        </div>
+
+        <div class="card-gradient rounded-2xl p-8 text-center">
+          <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-yellow-900/30 to-yellow-800/10 mx-auto mb-6 flex items-center justify-center">
+            <i class="fas fa-award text-3xl text-yellow-500"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-4">Personalized certificate</h3>
+          <p class="text-slate-400">Every student receives a certificate after completing the course.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teachers with real photos -->
+  <section id="teachers" class="py-20 section-divider">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-black mb-6">Our teachers</h2>
+        <p class="text-xl text-slate-400 max-w-3xl mx-auto">
+          Industry and teaching experts who make complex topics easy to understand.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Alexey Petrov -->
+        <div class="text-center group">
+          <div class="teacher-img-container w-48 h-48 rounded-full bg-gradient-to-br from-blue-500/20 to-purple-500/20 mx-auto mb-6 p-1 transition-all duration-300">
+            <div class="w-full h-full rounded-full overflow-hidden bg-slate-800">
+              <img src="xzkto.png" alt="Alexey Petrov" class="teacher-img">
+            </div>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Alexey Petrov</h3>
+          <div class="text-blue-400 font-medium mb-4">Python / Data Science</div>
+          <p class="text-slate-400 text-sm">Data scientist at a major IT company, with 7+ years of experience; author of data analysis courses.</p>
+        </div>
+
+        <!-- Мария Соколова -->
+        <div class="text-center group">
+          <div class="teacher-img-container w-48 h-48 rounded-full bg-gradient-to-br from-purple-500/20 to-pink-500/20 mx-auto mb-6 p-1 transition-all duration-300">
+            <div class="w-full h-full rounded-full overflow-hidden bg-slate-800">
+              <img src="ksenia.jpg" alt="Ksenia Kotsuba" class="teacher-img">
+            </div>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Ksenia Kotsuba</h3>
+          <div class="text-purple-400 font-medium mb-4">Frontend / Games</div>
+          <p class="text-slate-400 text-sm">Senior frontend developer with 6+ years of experience, specializing in React and game engines.</p>
+        </div>
+
+        <!-- Дмитрий Иванов -->
+        <div class="text-center group">
+          <div class="teacher-img-container w-48 h-48 rounded-full bg-gradient-to-br from-cyan-500/20 to-blue-500/20 mx-auto mb-6 p-1 transition-all duration-300">
+            <div class="w-full h-full rounded-full overflow-hidden bg-slate-800">
+              <img src="danik.png" alt="Daniil Veko" class="teacher-img">
+            </div>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Andrey Solomin</h3>
+          <div class="text-cyan-400 font-medium mb-4">AI / Machine Learning</div>
+          <p class="text-slate-400 text-sm">ML engineer with 4+ years of experience developing AI solutions.</p>
+        </div>
+
+        <!-- Елена Кузнецова -->
+        <div class="text-center group">
+          <div class="teacher-img-container w-48 h-48 rounded-full bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 mx-auto mb-6 p-1 transition-all duration-300">
+            <div class="w-full h-full rounded-full overflow-hidden bg-slate-800">
+              <img src="angelina.jpg" alt="Angelina Shalaiko" class="teacher-img">
+            </div>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Angelina Shalaiko</h3>
+          <div class="text-emerald-400 font-medium mb-4">Tutoring</div>
+          <p class="text-slate-400 text-sm">State exam specialist in mathematics and English, with 3+ years of teaching experience.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- Certificates Section -->
+  <section id="certificates" class="py-20 section-divider">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-black mb-6">Graduation certificate</h2>
+        <p class="text-xl text-slate-400 max-w-3xl mx-auto">
+          After completing a course, each student receives a personalized certificate recognizing their skills.
+        </p>
+      </div>
+
+      <div class="max-w-3xl mx-auto">
+        <!-- Certificate Frontend -->
+        <div class="card-gradient rounded-2xl p-6 hover-glow transition-all duration-300 group">
+          <div class="relative overflow-hidden rounded-xl mb-4 cursor-pointer" onclick="openCertificateModal()">
+            <img src="certificate.png" alt="Certificate Frontend Development" class="w-full h-auto transition-transform duration-300 group-hover:scale-105">
+            <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            </div>  
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-12">
+        <div class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-gradient-to-r from-blue-600/20 to-purple-600/20 border border-blue-500/30">
+          <i class="fas fa-award text-yellow-500 text-xl"></i>
+          <span class="text-slate-300">All graduates receive a personalized certificate with a unique number.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal для увеличения сертификата -->
+  <div id="certModal" class="fixed inset-0 z-[10000] hidden items-center justify-center bg-black/90 backdrop-blur-sm" onclick="closeCertificateModal()">
+    <div class="relative max-w-4xl mx-4" onclick="event.stopPropagation()">
+      <button onclick="closeCertificateModal()" class="absolute -top-12 right-0 text-white text-3xl hover:text-gray-300 transition-colors">
+        <i class="fas fa-times-circle"></i>
+      </button>
+      <img id="modalImage" src="certificate.png" alt="Certificate Frontend" class="w-full h-auto rounded-xl shadow-2xl">
+      <div class="absolute bottom-4 right-4 flex gap-2">
+      </div>
+    </div>
+  </div>
+
+  <!-- Reviews -->
+  <section id="reviews" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-black mb-6">Reviews</h2>
+        <p class="text-xl text-slate-400 max-w-3xl mx-auto">
+          What our students and parents say
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="card-gradient rounded-2xl p-6">
+          <div class="flex items-center gap-4 mb-6">
+            <div class="w-14 h-14 rounded-full bg-gradient-to-br from-blue-500/20 to-blue-600/20 flex items-center justify-center">
+              <i class="fas fa-user-circle text-3xl text-blue-400"></i>
+            </div>
+            <div>
+              <div class="font-bold">Olga, Maxim’s mother (age 14)</div>
+              <div class="text-sm text-slate-400">Course: "Python for Games"</div>
+            </div>
+          </div>
+          <p class="text-slate-300 italic">"Maxim always looked forward to lessons! He built his own game during the course. The teacher keeps students engaged and explains complex topics clearly."</p>
+          <div class="mt-4 text-yellow-400">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+        </div>
+
+        <div class="card-gradient rounded-2xl p-6">
+          <div class="flex items-center gap-4 mb-6">
+            <div class="w-14 h-14 rounded-full bg-gradient-to-br from-purple-500/20 to-purple-600/20 flex items-center justify-center">
+              <i class="fas fa-user-circle text-3xl text-purple-400"></i>
+            </div>
+            <div>
+              <div class="font-bold">Sergey, Anna’s father (age 16)</div>
+              <div class="text-sm text-slate-400">Course: "AI / AI Bot Development"</div>
+            </div>
+          </div>
+          <p class="text-slate-300 italic">"Anna built a Telegram chatbot that helps with homework. The course gave her both knowledge and an understanding of how to apply AI in real life."</p>
+          <div class="mt-4 text-yellow-400">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+        </div>
+
+        <div class="card-gradient rounded-2xl p-6">
+          <div class="flex items-center gap-4 mb-6">
+            <div class="w-14 h-14 rounded-full bg-gradient-to-br from-cyan-500/20 to-cyan-600/20 flex items-center justify-center">
+              <i class="fas fa-user-circle text-3xl text-cyan-400"></i>
+            </div>
+            <div>
+              <div class="font-bold">Irina, Denis’s mother (age 12)</div>
+              <div class="text-sm text-slate-400">Course: "Minecraft Python"</div>
+            </div>
+          </div>
+          <p class="text-slate-300 italic">"Denis used to just play Minecraft, and now he programs his own mods! Learning through games is a brilliant approach. We see progress after every lesson."</p>
+          <div class="mt-4 text-yellow-400">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trial CTA -->
+  <section id="trial" class="py-20 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-r from-blue-900/10 to-purple-900/10"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-500/5 rounded-full blur-3xl"></div>
+    
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="card-gradient rounded-3xl p-8 md:p-12">
+        <div class="text-center mb-10">
+          <h2 class="text-3xl md:text-4xl font-black mb-6">Book a free trial lesson</h2>
+          <p class="text-xl text-slate-300">Explore the learning format, meet the teacher and get personalized recommendations.</p>
+        </div>
+
+        <form id="leadForm" class="space-y-6">
+          <div class="grid md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-medium mb-2">Parent’s name *</label>
+              <input required type="text" name="parent" id="parentName" class="w-full px-4 py-3 rounded-xl bg-slate-800/50 border border-slate-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition" placeholder="Irina">
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2">Child’s name *</label>
+              <input required type="text" name="child" id="childName" class="w-full px-4 py-3 rounded-xl bg-slate-800/50 border border-slate-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition" placeholder="Alexey">
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-medium mb-2">Child’s age *</label>
+              <input required type="number" min="9" max="18" name="age" id="childAge" class="w-full px-4 py-3 rounded-xl bg-slate-800/50 border border-slate-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition" placeholder="12">
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2">Course *</label>
+              <select name="course" id="courseSelect" class="w-full px-4 py-3 rounded-xl bg-slate-800/50 border border-slate-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition">
+                <option>Python for Games</option>
+                <option>Python for Data Analysis</option>
+                <option>Frontend Development</option>
+                <option>Minecraft Python</option>
+                <option>Roblox Studio</option>
+                <option>AI / AI Bot Development</option>
+                <option>Tutoring: English</option>
+                <option>Tutoring: Physics</option>
+                <option>Tutoring: Mathematics</option>
+                <option>Tutoring: Computer Science</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">Contact details *</label>
+            <input required type="text" name="contact" id="contactInfo" class="w-full px-4 py-3 rounded-xl bg-slate-800/50 border border-slate-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition" placeholder="Phone number / email">
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">Comment (optional)</label>
+            <textarea name="comment" id="comment" rows="3" class="w-full px-4 py-3 rounded-xl bg-slate-800/50 border border-slate-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition" placeholder="Preferred time, experience, requests..."></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold text-lg hover-glow transition-all">
+            Submit request
+          </button>
+          
+          <p id="formMsg" class="text-center text-green-500 font-medium hidden">
+            <i class="fas fa-check-circle mr-2"></i>
+            Thank you! We will contact you within 24 hours.
+          </p>
+          <p id="errorMsg" class="text-center text-red-500 font-medium hidden">
+            <i class="fas fa-exclamation-circle mr-2"></i>
+            Could not send your request. Please try again later.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacts -->
+  <section id="contacts" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12">
+        <div>
+          <h2 class="text-4xl font-black mb-8">Contact</h2>
+          <p class="text-slate-400 text-lg mb-8">Have questions? Contact us in the way that works best for you.</p>
+          
+          <div class="space-y-6">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-blue-900/30 flex items-center justify-center">
+                <i class="fas fa-envelope text-blue-400 text-xl"></i>
+              </div>
+              <div>
+                <div class="text-sm text-slate-400">Email</div>
+                <a href="mailto:hello.academycode@gmail.com" class="text-lg font-semibold hover:text-blue-400 transition-colors">hello.academycode@gmail.com</a>
+              </div>
+            </div>
+            
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-purple-900/30 flex items-center justify-center">
+                <i class="fab fa-telegram text-purple-400 text-xl"></i>
+              </div>
+              <div>
+                <div class="text-sm text-slate-400">Telegram</div>
+                <a href="https://t.me/code_academyy" target="_blank" rel="noopener noreferrer" class="text-lg font-semibold hover:text-purple-400 transition-colors">@code_academyy</a>
+              </div>
+            </div>
+            
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-green-900/30 flex items-center justify-center">
+                <i class="fab fa-whatsapp text-green-400 text-xl"></i>
+              </div>
+              <div>
+                <div class="text-sm text-slate-400">WhatsApp</div>
+                <a href="https://wa.me/79001234567" target="_blank" rel="noopener noreferrer" class="text-lg font-semibold hover:text-green-400 transition-colors">+7 900 123-45-67</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card-gradient rounded-3xl p-8">
+          <h3 class="text-2xl font-bold mb-6">Still have questions?</h3>
+          <p class="text-slate-400 mb-8">Ask us now and we will reply within an hour.</p>
+          
+          <div class="space-y-4">
+            <div class="flex items-center gap-3 p-4 rounded-xl bg-slate-800/30 hover:bg-slate-800/50 transition-colors cursor-pointer">
+              <div class="w-10 h-10 rounded-lg bg-blue-900/30 flex items-center justify-center">
+                <i class="fas fa-question text-blue-400"></i>
+              </div>
+              <div>
+                <div class="font-medium">What happens in a trial lesson?</div>
+                <div class="text-sm text-slate-400">A 30-minute introduction to the teacher.</div>
+              </div>
+            </div>
+            
+            <div class="flex items-center gap-3 p-4 rounded-xl bg-slate-800/30 hover:bg-slate-800/50 transition-colors cursor-pointer">
+              <div class="w-10 h-10 rounded-lg bg-purple-900/30 flex items-center justify-center">
+                <i class="fas fa-calendar-alt text-purple-400"></i>
+              </div>
+              <div>
+                <div class="font-medium">Can I reschedule lessons?</div>
+                <div class="text-sm text-slate-400">Yes, in agreement with your teacher.</div>
+              </div>
+            </div>
+            
+            <div class="flex items-center gap-3 p-4 rounded-xl bg-slate-800/30 hover:bg-slate-800/50 transition-colors cursor-pointer">
+              <div class="w-10 h-10 rounded-lg bg-cyan-900/30 flex items-center justify-center">
+                <i class="fas fa-laptop text-cyan-400"></i>
+              </div>
+              <div>
+                <div class="font-medium">What equipment do I need?</div>
+                <div class="text-sm text-slate-400">A computer with internet access and Zoom.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/50 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-8">
+        <div>
+          <div class="flex items-center gap-3 mb-6">
+            <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg overflow-hidden">
+              <img src="logo.jpg" alt="Code Academy" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <div class="font-bold text-lg">Code Academy</div>
+              <div class="text-xs text-slate-400">Online learning</div>
+            </div>
+          </div>
+          <p class="text-slate-500 text-sm">An online coding and tutoring school for children and teenagers.</p>
+        </div>
+        
+        <div>
+          <div class="font-bold mb-4">Courses</div>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><a href="#courses" class="hover:text-white transition-colors">Python for Games</a></li>
+            <li><a href="#courses" class="hover:text-white transition-colors">Python for Data Analysis</a></li>
+            <li><a href="#courses" class="hover:text-white transition-colors">Frontend Development</a></li>
+            <li><a href="#courses" class="hover:text-white transition-colors">Minecraft Python</a></li>
+            <li><a href="#courses" class="hover:text-white transition-colors">Roblox Studio</a></li>
+            <li><a href="#courses" class="hover:text-white transition-colors">AI / AI Bot Development</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <div class="font-bold mb-4">Tutoring</div>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><a href="#tutoring" class="hover:text-white transition-colors">English</a></li>
+            <li><a href="#tutoring" class="hover:text-white transition-colors">Physics</a></li>
+            <li><a href="#tutoring" class="hover:text-white transition-colors">Mathematics</a></li>
+            <li><a href="#tutoring" class="hover:text-white transition-colors">Computer Science</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="font-bold mb-4">Documents</div>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><a href="#certificates" class="hover:text-white transition-colors">Certificate</a></li>
+          </ul>
+        </div>
+
+        
+        
+        <div>
+          <div class="font-bold mb-4">Contact</div>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><a href="mailto:hello.academycode@gmail.com" class="hover:text-white transition-colors">hello.academycode@gmail.com</a></li>
+            <li><a href="https://t.me/code_academyy" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Telegram</a></li>
+            <li><a href="https://wa.me/79001234567" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">WhatsApp</a></li>
+          </ul>
+
+        </div>
+      </div>
+      
+      <div class="mt-12 pt-8 border-t border-slate-800/50 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="text-sm text-slate-500">© <span id="year"></span> Code Academy. All rights reserved.</div>
+        <div class="text-sm text-slate-500">
+          <span>Portfolio demo</span> · <a href="privacy.html" class="hover:text-white transition-colors">Privacy Policy</a> · <a href="terms.html" class="hover:text-white transition-colors">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Инициализация EmailJS
+    (function() {
+      // Регистрируем EmailJS с публичным ключом
+      // ВАЖНО: Замените 'YOUR_PUBLIC_KEY' на ваш реальный публичный ключ из EmailJS
+      if (window.emailjs) emailjs.init("ObHNQlfiJHQmKWRKb");
+    })();
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        const hidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!hidden));
+      });
+      
+      const mobileLinks = mobileMenu.querySelectorAll('a');
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+    
+    // Smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+    
+    // Form submission with EmailJS
+    const leadForm = document.getElementById('leadForm');
+    const formMsg = document.getElementById('formMsg');
+    const errorMsg = document.getElementById('errorMsg');
+    let submitting = false;
+    let messageTimer;
+
+    if (leadForm) {
+      leadForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (submitting) return;
+        submitting = true;
+        const submitBtn = leadForm.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
+        clearTimeout(messageTimer);
+        formMsg?.classList.add('hidden');
+        errorMsg?.classList.add('hidden');
+
+        const formData = {
+          parent_name: document.getElementById('parentName')?.value || '',
+          child_name: document.getElementById('childName')?.value || '',
+          child_age: document.getElementById('childAge')?.value || '',
+          course: document.getElementById('courseSelect')?.value || '',
+          contact: document.getElementById('contactInfo')?.value || '',
+          comment: document.getElementById('comment')?.value || '',
+          date: new Date().toLocaleString('en-GB')
+        };
+
+        try {
+          await emailjs.send('service_1j94tih', 'template_zy42w1h', formData);
+          leadForm.reset();
+          formMsg?.classList.remove('hidden');
+          messageTimer = setTimeout(() => formMsg?.classList.add('hidden'), 5000);
+        } catch (error) {
+          errorMsg?.classList.remove('hidden');
+          messageTimer = setTimeout(() => errorMsg?.classList.add('hidden'), 5000);
+        } finally {
+          submitting = false;
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      });
+    }
+
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+    
+    // Add scroll effect to header
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('header');
+      if (window.scrollY > 50) {
+        header.classList.add('shadow-lg');
+      } else {
+        header.classList.remove('shadow-lg');
+      }
+    });
+  </script>
+  <!-- Стor для чат-бота -->
+<style>
+    /* Базовые стor чат-бота */
+    .chatbot-container {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 9999;
+        font-family: 'Inter', sans-serif;
+    }
+
+    /* Аватар/маскот */
+    .mascot-button {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        position: relative;
+        animation: float 3s ease-in-out infinite;
+        overflow: hidden;
+    }
+
+    .mascot-button img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background: linear-gradient(135deg, #0c152d, #2b134f);
+        padding: 8px;
+    }
+
+    .mascot-button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-5px); }
+    }
+
+    .notification-badge {
+        position: absolute;
+        top: -3px;
+        right: -3px;
+        background: linear-gradient(135deg, #ff3366, #ff6b3d);
+        color: white;
+        border-radius: 50%;
+        width: 18px;
+        height: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        font-weight: bold;
+        animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.2); opacity: 0.8; }
+    }
+
+    /* Окно чата */
+    .chat-window {
+        position: fixed;
+        bottom: 90px;
+        right: 20px;
+        width: 350px;
+        height: 500px;
+        background: linear-gradient(145deg, rgba(17, 24, 34, 0.98), rgba(8, 13, 23, 0.98));
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        transform: scale(0);
+        opacity: 0;
+        transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        transform-origin: bottom right;
+    }
+
+    .chat-window.open {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    .chat-header {
+        background: linear-gradient(135deg, #1e3a8a, #4c1d95);
+        padding: 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .chat-header-avatar {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        object-fit: contain;
+    }
+
+    .chat-header-info {
+        flex: 1;
+    }
+
+    .chat-header-info h4 {
+        margin: 0;
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .chat-header-info p {
+        margin: 0;
+        font-size: 10px;
+        opacity: 0.8;
+    }
+
+    .close-chat {
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        color: white;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 12px;
+        transition: all 0.2s;
+    }
+
+    .close-chat:hover {
+        background: rgba(255, 255, 255, 0.3);
+    }
+
+    .chat-messages {
+        flex: 1;
+        padding: 12px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .chat-messages::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    .chat-messages::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 10px;
+    }
+
+    .chat-messages::-webkit-scrollbar-thumb {
+        background: rgba(59, 130, 246, 0.5);
+        border-radius: 10px;
+    }
+
+    .message {
+        display: flex;
+        gap: 8px;
+        animation: messageSlide 0.3s ease;
+    }
+
+    @keyframes messageSlide {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .message-bot {
+        justify-content: flex-start;
+    }
+
+    .message-user {
+        justify-content: flex-end;
+    }
+
+    .message-avatar {
+        width: 25px;
+        height: 25px;
+        border-radius: 50%;
+        object-fit: contain;
+        align-self: flex-end;
+    }
+
+    .message-content {
+        max-width: 75%;
+        padding: 8px 12px;
+        border-radius: 16px;
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .message-bot .message-content {
+        background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        color: white;
+        border-radius: 18px 18px 18px 4px;
+    }
+
+    .message-user .message-content {
+        background: linear-gradient(135deg, #1d427d, #34235d);
+        color: white;
+        border-radius: 18px 18px 4px 18px;
+    }
+
+    .chat-buttons {
+        padding: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(0, 0, 0, 0.3);
+    }
+
+    .chat-btn {
+        padding: 6px 12px;
+        background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        border-radius: 18px;
+        color: white;
+        cursor: pointer;
+        font-size: 11px;
+        transition: all 0.2s;
+    }
+
+    .chat-btn:hover {
+        background: linear-gradient(135deg, #3672d4, #6a46c6);
+        transform: translateY(-2px);
+    }
+
+    .chat-input-container {
+        padding: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        gap: 6px;
+    }
+
+    .chat-input {
+        flex: 1;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        color: white;
+        font-size: 12px;
+        outline: none;
+    }
+
+    .chat-input:focus {
+        border-color: #3b82f6;
+    }
+
+    .send-btn {
+        width: 32px;
+        height: 32px;
+        background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        border: none;
+        border-radius: 50%;
+        color: white;
+        cursor: pointer;
+        font-size: 12px;
+        transition: all 0.2s;
+    }
+
+    .send-btn:hover {
+        transform: scale(1.05);
+    }
+
+    .typing-indicator {
+        display: flex;
+        gap: 4px;
+        padding: 8px 12px;
+    }
+
+    .typing-indicator span {
+        width: 5px;
+        height: 5px;
+        background: #3b82f6;
+        border-radius: 50%;
+        animation: typing 1.4s infinite;
+    }
+
+    .typing-indicator span:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+    .typing-indicator span:nth-child(3) {
+        animation-delay: 0.4s;
+    }
+
+    @keyframes typing {
+        0%, 60%, 100% {
+            transform: translateY(0);
+            opacity: 0.5;
+        }
+        30% {
+            transform: translateY(-8px);
+            opacity: 1;
+        }
+    }
+</style>
+
+<div class="chatbot-container">
+    <div class="mascot-button" id="mascotBtn" role="button" tabindex="0" aria-label="Open Yuki chat">
+        <div class="notification-badge" id="notificationBadge" style="display: none;">1</div>
+        <img src="anime-girl-avatar.png" alt="School mascot">
+    </div>
+
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <img src="anime-girl-avatar.png" alt="Yuki" class="chat-header-avatar">
+            <div class="chat-header-info">
+                <h4>Yuki</h4>
+                <p>Your virtual assistant ✨</p>
+            </div>
+            <button class="close-chat" id="closeChatBtn" aria-label="Close chat">✕</button>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages"></div>
+        
+        <div class="chat-buttons" id="chatButtons">
+            <button class="chat-btn" data-action="courses"> Our courses</button>
+            <button class="chat-btn" data-action="trial"> Free lesson</button>
+            <button class="chat-btn" data-action="price"> Pricing</button>
+            <button class="chat-btn" data-action="contact"> Contact</button>
+        </div>
+        
+        <div class="chat-input-container">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Type a message... 💬">
+            <button class="send-btn" id="sendBtn" aria-label="Send message">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const courses = [
+    {name:'Python for Games', age:'10–16', duration:'18 lessons · 4.5 months', price:'99$/month or 439.99$ per course', description:'Build 2D games with Pygame and Pygame Zero.', skills:'Physics, animation, collisions, leaderboards and Telegram game publishing.', keys:['python for games','python games','pygame']},
+    {name:'Python for Data Analysis', age:'14–18', duration:'18 lessons · 4.5 months', price:'99$/month or 439.99$ per course', description:'Analyze data, create visualizations and predict trends.', skills:'Pandas, NumPy, Matplotlib, Seaborn and real-world datasets.', keys:['data analysis','data science','pandas']},
+    {name:'Frontend Development', age:'12–18', duration:'20 lessons · 5 months', price:'89$/month or 439.99$ per course', description:'Build responsive, interactive websites and applications.', skills:'HTML, CSS, JavaScript, React and portfolio development.', keys:['frontend','web development','website','javascript']},
+    {name:'Minecraft Python', age:'9–14', duration:'12 lessons · 3 months', price:'89$/month or 259.99$ per course', description:'Code in Minecraft and automate tasks.', skills:'Minecraft API, mini-games, building automation and mods.', keys:['minecraft']},
+    {name:'Roblox Studio', age:'10–15', duration:'18 lessons · 4.5 months', price:'109$/month or 479.99$ per course', description:'Create and publish games on Roblox.', skills:'Lua scripting, 3D modeling, game mechanics and monetization.', keys:['roblox','lua']},
+    {name:'AI / AI Bot Development', age:'14–18', duration:'18 lessons · 4.5 months', price:'129$/month or 569.99$ per course', description:'Build chatbots and work with neural networks.', skills:'OpenAI API, NLP, Telegram bots and voice assistants.', keys:['ai bot','chatbot','artificial intelligence','neural network']}
+  ];
+  const tutoring = {english:'English: 9.99$/hour. Exam preparation, conversation and business English.', physics:'Physics: 9.99$/hour. Grades 7–11, exams and competitions.', mathematics:'Mathematics: 9.99$/hour. Algebra, geometry and exam preparation.', 'computer science':'Computer Science: 9.99$/hour. School curriculum, exams, Python and C++.'};
+  const $ = id => document.getElementById(id);
+  const chat = $('chatWindow'), messages = $('chatMessages'), input = $('chatInput'), buttons = $('chatButtons');
+  let greeted = false, waiting = false;
+  const list = () => 'Our coding courses:\n' + courses.map(c => '• ' + c.name).join('\n') + '\n\nWhich course would you like to explore?';
+  const contacts = 'Contact us:\n• Telegram: @code_academyy\n• Email: hello.academycode@gmail.com\n• WhatsApp: +7 900 123-45-67';
+  const trial = 'Book a free trial lesson using the form on this page. We will contact you within 24 hours. You can also message us on Telegram: @code_academyy.';
+  const pricing = () => 'Course pricing:\n' + courses.map(c => '• ' + c.name + ' — ' + c.price).join('\n') + '\n\nTutoring: from 9.99$/hour.';
+  function add(text, user = false) {
+    const item = document.createElement('div');
+    item.className = 'message ' + (user ? 'message-user' : 'message-bot');
+    if (!user) {
+      const img = document.createElement('img');
+      img.src = 'anime-girl-avatar.png'; img.className = 'message-avatar'; img.alt = 'Yuki'; item.appendChild(img);
+    }
+    const content = document.createElement('div'); content.className = 'message-content';
+    content.style.whiteSpace = 'pre-wrap'; content.textContent = text; item.appendChild(content);
+    messages.appendChild(item); messages.scrollTop = messages.scrollHeight;
+  }
+  function answer(raw) {
+    const q = raw.toLowerCase().trim();
+    for (const [subject, info] of Object.entries(tutoring)) if (q.includes(subject)) return info;
+    const c = courses.find(c => q.includes(c.name.toLowerCase()) || c.keys.some(k => q.includes(k)));
+    if (c) return `${c.name}\n${c.description}\nAges: ${c.age}\nDuration: ${c.duration}\nPrice: ${c.price}\nSkills: ${c.skills}`;
+    if (/price|cost|pricing|fee|how much/.test(q)) return pricing();
+    if (/trial|book|enroll|free lesson/.test(q)) return trial;
+    if (/contact|telegram|email|phone|whatsapp/.test(q)) return contacts;
+    if (/tutor|subject/.test(q)) return Object.values(tutoring).join('\n\n');
+    if (/age|old|suitable/.test(q)) return courses.map(c => `${c.name}: ages ${c.age}`).join('\n');
+    if (/duration|long|schedule|time/.test(q)) return 'Lessons are scheduled with your teacher. Weekdays: 16:00–20:00; weekends: 10:00–18:00. Course durations vary from 3 to 5 months.';
+    if (/certificate/.test(q)) return 'Students receive a personalized certificate with a unique number after completing a course.';
+    if (/homework/.test(q)) return 'Homework is assigned after each lesson and reviewed by the teacher.';
+    if (/group|individual/.test(q)) return 'Groups have 6–8 students. Private lessons are also available.';
+    if (/course|program|learn/.test(q)) return list();
+    if (/thank/.test(q)) return 'You are welcome! Feel free to ask me anything about our courses.';
+    if (/hello|hi\b|hey/.test(q)) return 'Hi! I’m Yuki, your virtual assistant. How can I help?';
+    return 'I can help with courses, pricing, tutoring and trial lessons. Try asking about a course by name, or contact us directly.\n\n' + contacts;
+  }
+  function send() {
+    const value = input.value.trim(); if (!value || waiting) return;
+    waiting = true; add(value, true); input.value = '';
+    add(answer(value)); waiting = false;
+  }
+  function open() {
+    chat.classList.add('open'); $('notificationBadge').style.display = 'none';
+    if (!greeted) { add('Hi! I’m Yuki, your virtual assistant. How can I help?'); greeted = true; }
+    input.focus();
+  }
+  function close() { chat.classList.remove('open'); }
+  $('mascotBtn').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  $('mascotBtn').addEventListener('click', open); $('closeChatBtn').addEventListener('click', close);
+  $('sendBtn').addEventListener('click', send);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); send(); } });
+  const actions = {courses:list, trial:()=>trial, price:pricing, contact:()=>contacts};
+  buttons.querySelectorAll('.chat-btn').forEach(btn => btn.addEventListener('click', () => {
+    const fn = actions[btn.dataset.action]; if (fn) add(fn());
+  }));
+  document.addEventListener('click', e => { if (chat.classList.contains('open') && !chat.contains(e.target) && !$('mascotBtn').contains(e.target)) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  window.openCertificateModal = function() { const modal = $('certModal'); modal.classList.remove('hidden'); modal.classList.add('flex'); document.body.style.overflow = 'hidden'; };
+  window.closeCertificateModal = function() { const modal = $('certModal'); modal.classList.remove('flex'); modal.classList.add('hidden'); document.body.style.overflow = ''; };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('certModal').classList.contains('hidden')) window.closeCertificateModal(); });
+})();
+</script>
+
+  
+</body>
+</html>
